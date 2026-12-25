@@ -1,0 +1,25 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>استریم</title>
+<style>body{font-family:Tahoma,sans-serif;background:#0b1220;color:#e8eefc;display:grid;place-items:center;min-height:100vh;margin:0}.card{width:min(92vw,420px);background:#121c31;border:1px solid #22345c;border-radius:18px;padding:22px}h1{font-size:20px;margin:0 0 6px}p{color:#9fb2d8;font-size:13px;line-height:1.9}.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #1d2c4d;font-size:13px}.ok{color:#4ade80}.bad{color:#f87171}.wait{color:#facc15}button{width:100%;margin-top:16px;padding:12px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-size:15px}</style></head>
+<body><div class="card"><h1>در حال پیدا کردن بهترین مسیر…</h1><p>همهٔ مسیرها هم‌زمان تست می‌شن و سریع‌ترین مسیری که روی اینترنت شما جواب بده انتخاب می‌شه.</p><div id="list"></div><button id="go" disabled>ورود به استریم</button></div>
+<script>
+const routes=[
+ {name:'دامنهٔ اصلی (کلادفلر)',url:'https://streem.us.ci/',app:'https://streem.us.ci/'},
+ {name:'مسیر مستقیم ورسل',url:'https://istreem.vercel.app/',app:'https://istreem.vercel.app/'},
+ {name:'مسیر TgCloud',url:'https://app9192587744.tgcloud.ai/',app:'https://app9192587744.tgcloud.ai/'},
+ {name:'مسیر مدیا',url:'https://media.streem.us.ci/',app:'https://streem.us.ci/'}
+];
+const list=document.getElementById('list'),go=document.getElementById('go');let winner=null;
+async function probe(r,i){
+ const el=document.createElement('div');el.className='row';el.innerHTML=`<span>${r.name}</span><span class="wait">در حال تست…</span>`;list.appendChild(el);
+ const t0=performance.now();
+ try{const c=new AbortController();setTimeout(()=>c.abort(),6000);
+  await fetch(r.url,{mode:'no-cors',cache:'no-store',signal:c.signal});
+  const ms=Math.round(performance.now()-t0);r.ms=ms;
+  el.innerHTML=`<span>${r.name}</span><span class="ok">${ms}ms ✓</span>`;return r;
+ }catch(e){el.innerHTML=`<span>${r.name}</span><span class="bad">جواب نداد</span>`;return null;}
+}
+(async()=>{const res=(await Promise.all(routes.map(probe))).filter(Boolean).sort((a,b)=>a.ms-b.ms);
+ winner=res[0];if(winner){localStorage.setItem('streem-route',winner.app);go.disabled=false;go.textContent='ورود با بهترین مسیر ('+winner.name+')';}
+ else go.textContent='هیچ مسیری جواب نداد';})();
+go.onclick=()=>{if(winner)location.href=winner.app};
+</script></body></html>
