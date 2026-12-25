@@ -3,10 +3,24 @@
 <body><div class="card"><h1>در حال پیدا کردن بهترین مسیر…</h1><p>همهٔ مسیرها هم‌زمان تست می‌شن و سریع‌ترین مسیری که روی اینترنت شما جواب بده انتخاب می‌شه.</p><div id="list"></div><button id="go" disabled>ورود به استریم</button></div>
 <script>
 const routes=[
- {name:'دامنهٔ اصلی (کلادفلر)',url:'https://streem.us.ci/',app:'https://streem.us.ci/'},
- {name:'مسیر مستقیم ورسل',url:'https://istreem.vercel.app/',app:'https://istreem.vercel.app/'},
- {name:'مسیر TgCloud',url:'https://app9192587744.tgcloud.ai/',app:'https://app9192587744.tgcloud.ai/'},
- {name:'مسیر مدیا',url:'https://media.streem.us.ci/',app:'https://streem.us.ci/'}
+{name:'دامنهٔ اصلی (کلادفلر)',url:'https://streem.us.ci/',app:'https://istreem.vercel.app/'},
+{name:'ورسل مستقیم',url:'https://istreem.vercel.app/',app:'https://istreem.vercel.app/'},
+{name:'ورسل بتا',url:'https://istreem-beta.vercel.app/',app:'https://istreem.vercel.app/'},
+{name:'TgCloud تست',url:'https://app9192587744.tgcloud.ai/',app:'https://istreem.vercel.app/'},
+{name:'TgCloud اصلی',url:'https://app9026105347.tgcloud.ai/',app:'https://istreem.vercel.app/'},
+{name:'مدیا کلادفلر',url:'https://media.streem.us.ci/',app:'https://istreem.vercel.app/'},
+{name:'لودر کلادفلر',url:'https://go.streem.us.ci/',app:'https://istreem.vercel.app/'},
+{name:'ورکر کلادفلر',url:'https://streem-media.nthng456.workers.dev/',app:'https://istreem.vercel.app/'},
+{name:'پیجز کلادفلر',url:'https://streem-media.pages.dev/',app:'https://istreem.vercel.app/'},
+{name:'هاگینگ‌فیس',url:'https://huggingface.co/',app:'https://istreem.vercel.app/'},
+{name:'گیت‌هاب',url:'https://github.io/',app:'https://istreem.vercel.app/'},
+{name:'تلگرام',url:'https://telegram.org/',app:'https://istreem.vercel.app/'},
+{name:'گوگل',url:'https://www.google.com/',app:'https://istreem.vercel.app/'},
+{name:'آروان',url:'https://www.arvancloud.ir/',app:'https://istreem.vercel.app/'},
+{name:'Gcore',url:'https://gcore.com/',app:'https://istreem.vercel.app/'},
+{name:'پارس‌پک',url:'https://parspack.com/',app:'https://istreem.vercel.app/'},
+{name:'دراک',url:'https://derak.cloud/',app:'https://istreem.vercel.app/'},
+{name:'ایران‌سرور',url:'https://iranserver.com/',app:'https://istreem.vercel.app/'}
 ];
 const list=document.getElementById('list'),go=document.getElementById('go');let winner=null;
 async function probe(r,i){
